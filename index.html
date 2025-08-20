@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strong Password Generator</title>
+<style>
+  body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f0f0; }
+  .container { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); text-align: center; width: 300px; }
+  input, button { width: 100%; padding: 10px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc; }
+  button { background: #007BFF; color: white; border: none; cursor: pointer; }
+  button:hover { background: #0056b3; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Strong Password Generator</h2>
+  <input type="number" id="length" placeholder="Password length" value="12" min="4" max="32">
+  <button onclick="generatePassword()">Generate Password</button>
+  <input type="text" id="result" readonly placeholder="Your Password">
+  <button onclick="copyPassword()">Copy Password</button>
+</div>
+
+<script>
+function generatePassword() {
+  const length = document.getElementById('length').value;
+  const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+{}[]";
+  let password = "";
+  for (let i = 0; i < length; i++) {
+    password += charset.charAt(Math.floor(Math.random() * charset.length));
+  }
+  document.getElementById('result').value = password;
+}
+
+function copyPassword() {
+  const result = document.getElementById('result');
+  result.select();
+  result.setSelectionRange(0, 99999);
+  document.execCommand("copy");
+  alert("Password copied to clipboard!");
+}
+</script>
+</body>
+</html>
